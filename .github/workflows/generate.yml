@@ -1,4 +1,4 @@
-name: Generate Instagram Reel
+name: Generate AI Instagram Reel
 
 on:
   push:
@@ -7,8 +7,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '30 4 * * *'
-    - cron: '30 13 * * *'
+    - cron: '30 */3 * * *'
 
 jobs:
   generate:
@@ -23,20 +22,20 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Install FFmpeg
+      - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
-      - name: Generate Reel
+      - name: Generate AI Reel
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node src/main.js
 
-      - name: Save generated Reel
+      - name: Upload generated Reel
         uses: actions/upload-artifact@v4
         with:
-          name: tamil-love-reel
+          name: ai-instagram-reel
           path: output/
           retention-days: 7
