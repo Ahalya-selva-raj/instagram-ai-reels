@@ -1,6 +1,6 @@
 name: Generate Tamil Love Reels
 
-on:
+"on":
 workflow_dispatch:
 schedule:
 - cron: '30 4 * * *'
@@ -20,9 +20,7 @@ with:
 node-version: 20
 
 - name: Install FFmpeg
-run: |
-sudo apt-get update
-sudo apt-get install -y ffmpeg
+run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
 - name: Generate Reel
 run: node src/main.js
