@@ -1,10 +1,10 @@
-name: Test
+name: Test Workflow
 
-on:
-workflow_dispatch:
+on: [workflow_dispatch]
 
 jobs:
 test:
 runs-on: ubuntu-latest
 steps:
-- run: echo Hello
+- name: Test workflow
+run: echo "GitHub Actions is working"
